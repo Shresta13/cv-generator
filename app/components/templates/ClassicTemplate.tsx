@@ -70,12 +70,16 @@ export default function ClassicTemplate({ data }: ClassicTemplateProps) {
         </div>
       </div>
 
+      {/* ✅ FIX 1 — Summary */}
       {data.personalInfo.summary && (
         <div className="mb-6">
           <h2 className="text-lg font-bold text-gray-800 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
             Summary
           </h2>
-          <p className="text-gray-700 text-sm leading-relaxed">{data.personalInfo.summary}</p>
+          <div
+            className="text-gray-700 text-sm leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-1 [&_li]:mt-0.5 [&_strong]:font-bold [&_em]:italic"
+            dangerouslySetInnerHTML={{ __html: data.personalInfo.summary }}
+          />
         </div>
       )}
 
@@ -93,8 +97,17 @@ export default function ClassicTemplate({ data }: ClassicTemplateProps) {
                     {formatDate(exp.startDate)} - {exp.current ? 'Present' : formatDate(exp.endDate)}
                   </span>
                 </div>
-                <p className="text-gray-600 italic mb-1">{exp.company}{exp.location && `, ${exp.location}`}</p>
-                {exp.description && <p className="text-gray-700 text-sm">{exp.description}</p>}
+                <p className="text-gray-600 italic mb-1">
+                  {exp.company}{exp.location && `, ${exp.location}`}
+                </p>
+
+                {/* ✅ FIX 2 — Experience description */}
+                {exp.description && (
+                  <div
+                    className="text-gray-700 text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-1 [&_li]:mt-0.5 [&_strong]:font-bold [&_em]:italic"
+                    dangerouslySetInnerHTML={{ __html: exp.description }}
+                  />
+                )}
               </div>
             ))}
           </div>

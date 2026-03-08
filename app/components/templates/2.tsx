@@ -92,16 +92,16 @@ export default function ModernTemplate({ data }: ModernTemplateProps) {
       {/* Content */}
       <div className="p-8">
 
-        {/* Summary */}
+        {/* ✅ FIX 1 — Summary */}
         {data.personalInfo.summary && (
           <section className="mb-8">
             <h2 className="text-2xl mb-4 pb-2 border-b border-gray-300">
               Professional Summary
             </h2>
-
-            <p className="text-gray-700 leading-relaxed">
-              {data.personalInfo.summary}
-            </p>
+            <div
+              className="text-gray-700 leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-1 [&_li]:mt-0.5 [&_strong]:font-bold [&_em]:italic"
+              dangerouslySetInnerHTML={{ __html: data.personalInfo.summary }}
+            />
           </section>
         )}
 
@@ -137,11 +137,14 @@ export default function ModernTemplate({ data }: ModernTemplateProps) {
                     </div>
                   </div>
 
+                  {/* ✅ FIX 2 — Experience description */}
                   {exp.description && (
-                    <p className="text-gray-700 text-sm">
-                      {exp.description}
-                    </p>
+                    <div
+                      className="text-gray-700 text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-1 [&_li]:mt-0.5 [&_strong]:font-bold [&_em]:italic"
+                      dangerouslySetInnerHTML={{ __html: exp.description }}
+                    />
                   )}
+
                 </div>
               ))}
             </div>
@@ -198,7 +201,6 @@ export default function ModernTemplate({ data }: ModernTemplateProps) {
             </h2>
 
             <div className="flex flex-wrap gap-2">
-
               {data.skills.map((skill) => (
                 <span
                   key={skill.id}
@@ -207,7 +209,6 @@ export default function ModernTemplate({ data }: ModernTemplateProps) {
                   {skill.name} ({skill.level})
                 </span>
               ))}
-
             </div>
 
           </section>
@@ -222,7 +223,6 @@ export default function ModernTemplate({ data }: ModernTemplateProps) {
             </h2>
 
             <div className="flex flex-wrap gap-2">
-
               {data.languages.map((language) => (
                 <span
                   key={language.id}
@@ -232,7 +232,6 @@ export default function ModernTemplate({ data }: ModernTemplateProps) {
                   {language.name} ({language.level})
                 </span>
               ))}
-
             </div>
 
           </section>
@@ -247,32 +246,19 @@ export default function ModernTemplate({ data }: ModernTemplateProps) {
             </h2>
 
             <div className="space-y-3">
-
               {data.certificates.map((cert) => (
-                <div
-                  key={cert.id}
-                  className="flex justify-between"
-                >
-
+                <div key={cert.id} className="flex justify-between">
                   <div>
-                    <h4 className="font-semibold">
-                      {cert.name}
-                    </h4>
-
-                    <p className="text-gray-600 text-sm">
-                      {cert.issuer}
-                    </p>
+                    <h4 className="font-semibold">{cert.name}</h4>
+                    <p className="text-gray-600 text-sm">{cert.issuer}</p>
                   </div>
-
                   {cert.date && (
                     <span className="text-sm text-gray-500">
                       {formatDate(cert.date)}
                     </span>
                   )}
-
                 </div>
               ))}
-
             </div>
 
           </section>
