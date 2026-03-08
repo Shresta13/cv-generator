@@ -7,6 +7,7 @@ import type {
   Education,
   Experience,
   Skill,
+  Language,
   Certificate,
 } from '../types/resume';
 
@@ -16,6 +17,7 @@ interface ResumeContextType {
   updateEducation: (education: Education[]) => void;
   updateExperience: (experience: Experience[]) => void;
   updateSkills: (skills: Skill[]) => void;
+  updateLanguages: (languages: Language[]) => void;
   updateCertificates: (certificates: Certificate[]) => void;
   updateTemplate: (template: string) => void;
 }
@@ -36,6 +38,7 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
     education: [],
     experience: [],
     skills: [],
+    languages: [],
     certificates: [],
     selectedTemplate: 'classic',
   });
@@ -63,9 +66,15 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
     setResumeData((prev) => ({ ...prev, skills }));
   };
 
+ const updateLanguages = (languages: Language[]) => {
+    setResumeData((prev) => ({ ...prev, languages }));
+  };
+  
   const updateCertificates = (certificates: Certificate[]) => {
     setResumeData((prev) => ({ ...prev, certificates }));
   };
+
+ 
 
   const updateTemplate = (template: string) => {
     setResumeData((prev) => ({ ...prev, selectedTemplate: template }));
@@ -79,6 +88,7 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
         updateEducation,
         updateExperience,
         updateSkills,
+        updateLanguages,
         updateCertificates,
         updateTemplate,
       }}

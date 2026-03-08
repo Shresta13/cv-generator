@@ -2,8 +2,12 @@
 
 import { useResume } from '../context/ResumeContext';
 import ClassicTemplate from './templates/ClassicTemplate';
+import ModernTemplate from './templates/2';
 
-const templates = [{ id: 'classic', name: 'Classic', component: ClassicTemplate }];
+const templates = [
+  { id: 'classic', name: 'Classic', component: ClassicTemplate },
+  { id: '2', name: 'Second ', component: ModernTemplate }
+];
 
 export default function ResumePreview() {
   const { resumeData, updateTemplate } = useResume();
@@ -23,9 +27,10 @@ export default function ResumePreview() {
                 onClick={() => updateTemplate(template.id)}
                 className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                   resumeData.selectedTemplate === template.id
-                    ? 'bg-blue-500 text-white'
+                    ? 'text-white'
                     : 'bg-white text-gray-700 hover:bg-gray-50'
                 }`}
+                style={resumeData.selectedTemplate === template.id ? { backgroundColor: 'rgb(102, 0, 148)' } : {}}
               >
                 {template.name}
               </button>

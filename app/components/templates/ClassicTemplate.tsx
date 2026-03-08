@@ -137,6 +137,21 @@ export default function ClassicTemplate({ data }: ClassicTemplateProps) {
         </div>
       )}
 
+      {data.languages.length > 0 && (
+        <div className="mb-6">
+          <h2 className="text-lg font-bold text-gray-800 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">
+            Languages
+          </h2>
+          <div className="grid grid-cols-2 gap-2">
+            {data.languages.map((language) => (
+              <div key={language.id} className="text-sm text-gray-700">
+                <span className="font-semibold">{language.name}</span> - {language.level}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {data.certificates.length > 0 && (
         <div className="mb-6">
           <h2 className="text-lg font-bold text-gray-800 mb-2 uppercase tracking-wide border-b border-gray-300 pb-1">

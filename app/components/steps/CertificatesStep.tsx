@@ -31,6 +31,7 @@ export default function CertificatesStep() {
         id: Date.now().toString(),
         name: '',
         issuer: '',
+        credentialId: '',
         date: '',
       },
     ]);
@@ -70,7 +71,10 @@ export default function CertificatesStep() {
         <PopoverTrigger asChild>
           <Button
             variant="outline"
-            className="w-full justify-between text-left font-normal h-11 border-gray-300 hover:border-blue-500 focus:ring-2 focus:ring-blue-500"
+            className="w-full justify-between text-left font-normal h-11 border-gray-300 focus:ring-2"
+            style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+            onFocus={(e) => e.currentTarget.style.borderColor = 'rgb(102, 0, 148)'}
+            onBlur={(e) => e.currentTarget.style.borderColor = ''}
           >
             {selectedDate
               ? format(selectedDate, 'MMMM yyyy')
@@ -110,7 +114,10 @@ export default function CertificatesStep() {
 
         <button
           onClick={addCertificate}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 text-white rounded-lg transition-colors"
+          style={{ backgroundColor: 'rgb(102, 0, 148)' }}
+          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgb(82, 0, 128)'}
+          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgb(102, 0, 148)'}
         >
           <Plus size={20} />
           Add Certificate
@@ -143,6 +150,8 @@ export default function CertificatesStep() {
               </div>
 
               <div className="space-y-4">
+                
+                {/* Certificate Name */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     Certificate Name *
@@ -153,11 +162,17 @@ export default function CertificatesStep() {
                     onChange={(e) =>
                       updateCertificateItem(cert.id, 'name', e.target.value)
                     }
-                    className="w-full px-4 py-2 h-11 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full px-4 py-2 h-11 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                    style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+                    onFocus={(e) => e.currentTarget.style.borderColor = 'rgb(102, 0, 148)'}
+                    onBlur={(e) => e.currentTarget.style.borderColor = ''}
                   />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Issuer + Certificate ID + Date */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                  {/* Issuer */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       Issuing Organization *
@@ -168,10 +183,32 @@ export default function CertificatesStep() {
                       onChange={(e) =>
                         updateCertificateItem(cert.id, 'issuer', e.target.value)
                       }
-                      className="w-full px-4 py-2 h-11 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-4 py-2 h-11 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                      style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+                      onFocus={(e) => e.currentTarget.style.borderColor = 'rgb(102, 0, 148)'}
+                      onBlur={(e) => e.currentTarget.style.borderColor = ''}
                     />
                   </div>
 
+                  {/* Certificate ID */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                      Certificate ID
+                    </label>
+                    <input
+                      type="text"
+                      value={cert.credentialId}
+                      onChange={(e) =>
+                        updateCertificateItem(cert.id, 'credentialId', e.target.value)
+                      }
+                      className="w-full px-4 py-2 h-11 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                      style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+                      onFocus={(e) => e.currentTarget.style.borderColor = 'rgb(102, 0, 148)'}
+                      onBlur={(e) => e.currentTarget.style.borderColor = ''}
+                    />
+                  </div>
+
+                  {/* Issue Date */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                       Issue Date
@@ -184,6 +221,7 @@ export default function CertificatesStep() {
                       placeholder="Select issue date"
                     />
                   </div>
+
                 </div>
               </div>
             </div>

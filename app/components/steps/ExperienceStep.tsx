@@ -69,7 +69,10 @@ export default function ExperienceStep() {
         <PopoverTrigger asChild>
           <Button
             variant="outline"
-            className="w-full justify-between text-left font-normal border-gray-300 hover:border-blue-500 focus:ring-2 focus:ring-blue-500 h-11"
+            className="w-full justify-between text-left font-normal border-gray-300 focus:ring-2 h-11"
+            style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+            onFocus={(e) => e.currentTarget.style.borderColor = 'rgb(102, 0, 148)'}
+            onBlur={(e) => e.currentTarget.style.borderColor = ''}
             disabled={disabled}
           >
             {selectedDate ? format(selectedDate, 'PPP') : placeholder}
@@ -104,7 +107,10 @@ export default function ExperienceStep() {
         </div>
         <button
           onClick={addExperience}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 text-white rounded-lg transition-colors"
+          style={{ backgroundColor: 'rgb(102, 0, 148)' }}
+          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgb(82, 0, 128)'}
+          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgb(102, 0, 148)'}
         >
           <Plus size={20} />
           Add Experience
@@ -149,7 +155,10 @@ export default function ExperienceStep() {
                       onChange={(e) =>
                         updateExperienceItem(exp.id, 'company', e.target.value)
                       }
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2"
+                      style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+                      onFocus={(e) => e.currentTarget.style.borderColor = 'rgb(102, 0, 148)'}
+                      onBlur={(e) => e.currentTarget.style.borderColor = ''}
                       placeholder="Company Name"
                     />
                   </div>
@@ -164,7 +173,10 @@ export default function ExperienceStep() {
                       onChange={(e) =>
                         updateExperienceItem(exp.id, 'position', e.target.value)
                       }
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2"
+                      style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+                      onFocus={(e) => e.currentTarget.style.borderColor = 'rgb(102, 0, 148)'}
+                      onBlur={(e) => e.currentTarget.style.borderColor = ''}
                       placeholder="Job Title"
                     />
                   </div>
@@ -181,7 +193,10 @@ export default function ExperienceStep() {
                     onChange={(e) =>
                       updateExperienceItem(exp.id, 'location', e.target.value)
                     }
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2"
+                    style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+                    onFocus={(e) => e.currentTarget.style.borderColor = 'rgb(102, 0, 148)'}
+                    onBlur={(e) => e.currentTarget.style.borderColor = ''}
                     placeholder="City, State"
                   />
                 </div>
@@ -225,7 +240,8 @@ export default function ExperienceStep() {
                     onChange={(e) =>
                       updateExperienceItem(exp.id, 'current', e.target.checked)
                     }
-                    className="w-4 h-4 text-blue-500 border-gray-300 rounded"
+                    className="w-4 h-4 border-gray-300 rounded"
+                    style={{ accentColor: 'rgb(102, 0, 148)' }}
                   />
                   <label
                     htmlFor={`current-${exp.id}`}
@@ -246,7 +262,10 @@ export default function ExperienceStep() {
                       updateExperienceItem(exp.id, 'description', e.target.value)
                     }
                     rows={4}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 resize-none"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 resize-none"
+                    style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+                    onFocus={(e) => e.currentTarget.style.borderColor = 'rgb(102, 0, 148)'}
+                    onBlur={(e) => e.currentTarget.style.borderColor = ''}
                     placeholder="Describe your responsibilities and achievements..."
                   />
                 </div>

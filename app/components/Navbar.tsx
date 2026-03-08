@@ -10,8 +10,8 @@ export default function Navbar() {
 
           {/* Left Section */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 flex items-center justify-center rounded-lg bg-blue-100">
-              <FileText className="w-5 h-5 text-blue-600" />
+            <div className="w-9 h-9 flex items-center justify-center rounded-lg" style={{ backgroundColor: 'rgb(230, 220, 240)' }}>
+              <FileText className="w-5 h-5" style={{ color: 'rgb(102, 0, 148)' }} />
             </div>
             <h1 className="text-lg font-semibold text-gray-800">
               Resume Builder

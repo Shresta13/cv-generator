@@ -44,7 +44,10 @@ export default function SkillsStep() {
         </div>
         <button
           onClick={addSkill}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 text-white rounded-lg transition-colors"
+          style={{ backgroundColor: 'rgb(102, 0, 148)' }}
+          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgb(82, 0, 128)'}
+          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgb(102, 0, 148)'}
         >
           <Plus size={20} />
           Add Skill
@@ -70,7 +73,10 @@ export default function SkillsStep() {
                         type="text"
                         value={skill.name}
                         onChange={(e) => updateSkillItem(skill.id, 'name', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                        style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+                        onFocus={(e) => e.target.style.borderColor = 'rgb(102, 0, 148)'}
+                        onBlur={(e) => e.target.style.borderColor = ''}
                         placeholder="e.g., JavaScript, Project Management"
                       />
                     </div>
@@ -82,7 +88,10 @@ export default function SkillsStep() {
                       <select
                         value={skill.level}
                         onChange={(e) => updateSkillItem(skill.id, 'level', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent"
+                        style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+                        onFocus={(e) => e.target.style.borderColor = 'rgb(102, 0, 148)'}
+                        onBlur={(e) => e.target.style.borderColor = ''}
                       >
                         <option value="beginner">Beginner</option>
                         <option value="intermediate">Intermediate</option>

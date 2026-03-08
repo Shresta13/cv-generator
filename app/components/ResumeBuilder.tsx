@@ -8,6 +8,7 @@ import PersonalInfoStep from './steps/PersonalInfoStep';
 import EducationStep from './steps/EducationStep';
 import ExperienceStep from './steps/ExperienceStep';
 import SkillsStep from './steps/SkillsStep';
+import LanguageStep from './steps/Language';
 import CertificatesStep from './steps/CertificatesStep';
 import { useResume } from '../context/ResumeContext';
 
@@ -16,7 +17,8 @@ const steps = [
   { number: 2, title: 'Education', component: EducationStep },
   { number: 3, title: 'Experience', component: ExperienceStep },
   { number: 4, title: 'Skills', component: SkillsStep },
-  { number: 5, title: 'Certificates', component: CertificatesStep }
+  { number: 5, title: 'Languages', component: LanguageStep },
+  { number: 6, title: 'Certificates', component: CertificatesStep }
 ];
 
 export default function ResumeBuilder() {
@@ -67,6 +69,8 @@ export default function ResumeBuilder() {
 
           <div className="border-t border-gray-200 p-6 bg-white">
             <div className="flex justify-between items-center">
+              
+              {/* Previous */}
               <button
                 onClick={handlePrevious}
                 disabled={currentStep === 1}
@@ -80,10 +84,14 @@ export default function ResumeBuilder() {
                 Step {currentStep} of {steps.length}
               </div>
 
+              {/* Next */}
               {currentStep < steps.length ? (
                 <button
                   onClick={handleNext}
-                  className="flex items-center gap-2 px-6 py-2 text-white bg-blue-500 rounded-lg hover:bg-blue-600 transition-colors"
+                  className="flex items-center gap-2 px-6 py-2 text-white rounded-lg transition-colors"
+                  style={{ backgroundColor: 'rgb(102, 0, 148)' }}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgb(82, 0, 128)'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgb(102, 0, 148)'}
                 >
                   Next
                   <ChevronRight size={20} />
@@ -91,7 +99,7 @@ export default function ResumeBuilder() {
               ) : (
                 <button
                   onClick={() => alert('Resume completed! You can now download or save it.')}
-                  className="px-6 py-2 text-white bg-green-500 rounded-lg hover:bg-green-600 transition-colors"
+                  className="px-6 py-2 text-white bg-green-700 rounded-lg hover:bg-green-800 transition-colors"
                 >
                   Complete
                 </button>

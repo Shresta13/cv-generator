@@ -9,7 +9,7 @@ export default function PersonalInfoStep() {
 
   const handleChange =
     (field: keyof typeof personalInfo) =>
-    (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    (e: ChangeEvent<HTMLInputElement>) => {
       updatePersonalInfo({
         [field]: e.target.value,
       });
@@ -17,9 +17,13 @@ export default function PersonalInfoStep() {
 
   return (
     <div className="max-w-3xl mx-auto">
+      
       {/* Header */}
       <div className="mb-8 text-center">
-        <h3 className="text-3xl font-semibold text-blue-700 tracking-tight">
+        <h3
+          className="text-3xl font-semibold tracking-tight"
+          style={{ color: 'rgb(102, 0, 148)' }}
+        >
           Personal Information
         </h3>
         <p className="text-gray-500 mt-2">
@@ -29,7 +33,7 @@ export default function PersonalInfoStep() {
 
       {/* Card */}
       <div className="bg-white p-8 rounded-xl shadow-md space-y-6 border border-gray-200">
-        
+
         {/* Full Name */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -40,12 +44,14 @@ export default function PersonalInfoStep() {
             value={personalInfo.fullName}
             onChange={handleChange('fullName')}
             placeholder="John Doe"
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 transition"
+            style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
           />
         </div>
 
         {/* Email + Phone */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Email *
@@ -55,7 +61,8 @@ export default function PersonalInfoStep() {
               value={personalInfo.email}
               onChange={handleChange('email')}
               placeholder="john@example.com"
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 transition"
+              style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
             />
           </div>
 
@@ -68,9 +75,11 @@ export default function PersonalInfoStep() {
               value={personalInfo.phone}
               onChange={handleChange('phone')}
               placeholder="+1 (555) 123-4567"
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 transition"
+              style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
             />
           </div>
+
         </div>
 
         {/* Location */}
@@ -83,12 +92,14 @@ export default function PersonalInfoStep() {
             value={personalInfo.location}
             onChange={handleChange('location')}
             placeholder="San Francisco, CA"
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 transition"
+            style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
           />
         </div>
 
         {/* LinkedIn + GitHub */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               LinkedIn
@@ -98,7 +109,8 @@ export default function PersonalInfoStep() {
               value={personalInfo.linkedin}
               onChange={handleChange('linkedin')}
               placeholder="https://linkedin.com/in/username"
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 transition"
+              style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
             />
           </div>
 
@@ -111,24 +123,33 @@ export default function PersonalInfoStep() {
               value={personalInfo.github}
               onChange={handleChange('github')}
               placeholder="https://github.com/username"
-              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+              className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 transition"
+              style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
             />
           </div>
+
         </div>
 
-        {/* Summary */}
+        {/* Professional Summary */}
         <div className="border-t border-gray-200 pt-3">
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Professional Summary
           </label>
+
           <textarea
             value={personalInfo.summary}
-            onChange={handleChange('summary')}
-            rows={5}
+            onChange={(e) =>
+              updatePersonalInfo({
+                summary: e.target.value,
+              })
+            }
             placeholder="Briefly describe your experience, strengths, and career goals..."
-            className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition resize-none"
+            className="w-full min-h-36 px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 transition resize-y"
+            style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
           />
+
         </div>
+
       </div>
     </div>
   );

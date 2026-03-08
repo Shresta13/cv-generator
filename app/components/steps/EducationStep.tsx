@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Plus, Trash2, ChevronDown } from 'lucide-react'
+import { Plus, Trash2, ChevronDown, CalendarIcon } from 'lucide-react'
 import { useResume } from '../../context/ResumeContext'
 import type { Education } from '../../types/resume'
 import { Button } from '@/components/ui/button'
@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Calendar } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { format } from 'date-fns'
+import { cn } from '@/lib/utils'
 
 export default function EducationStep() {
   const { resumeData, updateEducation } = useResume()
@@ -62,30 +63,46 @@ export default function EducationStep() {
     placeholder: string
     disabled?: boolean
   }) => {
+    const [open, setOpen] = useState(false)
     const selectedDate = value ? new Date(value) : undefined
 
     return (
-      <Popover>
+      <Popover open={open && !disabled} onOpenChange={(o) => !disabled && setOpen(o)}>
         <PopoverTrigger asChild>
           <Button
             variant="outline"
-            className="w-full justify-between text-left font-normal border-gray-300 hover:border-blue-500 focus:ring-2 focus:ring-blue-500 h-11"
             disabled={disabled}
+            className={cn(
+              "w-full justify-between text-left font-normal border-gray-300 focus:ring-2 h-11",
+              !selectedDate && "text-gray-400",
+              disabled && "opacity-50 cursor-not-allowed bg-gray-100"
+            )}
+            style={{ '--tw-ring-color': 'rgb(102, 0, 148)' } as React.CSSProperties}
+            onFocus={(e) => e.currentTarget.style.borderColor = 'rgb(102, 0, 148)'}
+            onBlur={(e) => e.currentTarget.style.borderColor = ''}
           >
-            {selectedDate ? format(selectedDate, 'PPP') : placeholder}
-            <ChevronDown className="ml-2 h-4 w-4 opacity-60" />
+            <span className="flex items-center gap-2">
+              <CalendarIcon className="h-4 w-4 text-gray-400" />
+              {selectedDate ? format(selectedDate, 'MMM yyyy') : placeholder}
+            </span>
+            <ChevronDown className="h-4 w-4 opacity-60" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent
-          className="w-auto p-0 shadow-lg rounded-xl"
-          align="start"
-        >
+
+        <PopoverContent className="w-auto p-0 shadow-lg rounded-xl" align="start">
           <Calendar
             mode="single"
             selected={selectedDate}
-            onSelect={(date) => onChange(date ? date.toISOString() : '')}
-            disabled={disabled}
+            onSelect={(date) => {
+              onChange(date ? date.toISOString() : '')
+              setOpen(false)
+            }}
+            captionLayout="dropdown"
+            fromYear={1980}
+            toYear={new Date().getFullYear() + 5}
             defaultMonth={selectedDate}
+            className="rounded-xl border"
+            initialFocus
           />
         </PopoverContent>
       </Popover>
@@ -97,7 +114,7 @@ export default function EducationStep() {
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h3 className="text-3xl font-semibold text-blue-700">
+          <h3 className="text-3xl font-semibold" style={{ color: 'rgb(102, 0, 148)' }}>
             Education
           </h3>
           <p className="text-gray-600 mt-3 text-base">
@@ -107,7 +124,10 @@ export default function EducationStep() {
 
         <Button
           onClick={addEducation}
-          className="flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg"
+          className="flex items-center gap-1 text-white px-5 py-2 rounded-lg"
+          style={{ backgroundColor: 'rgb(102, 0, 148)' }}
+          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgb(82, 0, 128)'}
+          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgb(102, 0, 148)'}
         >
           <Plus size={18} />
           Add Education
@@ -128,9 +148,7 @@ export default function EducationStep() {
             >
               {/* Card Header */}
               <div className="flex justify-between items-center pb-2 border-b border-gray-100">
-                <h4 className="font-semibold text-gray-800 text-xl">
-                  Education Entry
-                </h4>
+                <h4 className="font-semibold text-gray-800 text-xl">Education Entry</h4>
                 <Button
                   variant="ghost"
                   className="text-red-500 hover:text-red-700"
@@ -144,23 +162,14 @@ export default function EducationStep() {
               <div className="space-y-8 pt-4">
                 {/* Institution */}
                 <div>
-                  <Label
-                    htmlFor={`institution-${edu.id}`}
-                    className="block mb-3 text-sm font-medium text-gray-700"
-                  >
+                  <Label htmlFor={`institution-${edu.id}`} className="block mb-3 text-sm font-medium text-gray-700">
                     Institution *
                   </Label>
                   <Input
                     id={`institution-${edu.id}`}
                     placeholder="University Name"
                     value={edu.institution}
-                    onChange={(e) =>
-                      updateEducationItem(
-                        edu.id,
-                        'institution',
-                        e.target.value
-                      )
-                    }
+                    onChange={(e) => updateEducationItem(edu.id, 'institution', e.target.value)}
                     className="h-11"
                   />
                 </div>
@@ -168,45 +177,26 @@ export default function EducationStep() {
                 {/* Degree & Field */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
-                    <Label
-                      htmlFor={`degree-${edu.id}`}
-                      className="block mb-3 text-sm font-medium text-gray-700"
-                    >
+                    <Label htmlFor={`degree-${edu.id}`} className="block mb-3 text-sm font-medium text-gray-700">
                       Degree *
                     </Label>
                     <Input
                       id={`degree-${edu.id}`}
                       placeholder="Bachelor's, Master's, etc."
                       value={edu.degree}
-                      onChange={(e) =>
-                        updateEducationItem(
-                          edu.id,
-                          'degree',
-                          e.target.value
-                        )
-                      }
+                      onChange={(e) => updateEducationItem(edu.id, 'degree', e.target.value)}
                       className="h-11"
                     />
                   </div>
-
                   <div>
-                    <Label
-                      htmlFor={`field-${edu.id}`}
-                      className="block mb-3 text-sm font-medium text-gray-700"
-                    >
+                    <Label htmlFor={`field-${edu.id}`} className="block mb-3 text-sm font-medium text-gray-700">
                       Field of Study *
                     </Label>
                     <Input
                       id={`field-${edu.id}`}
                       placeholder="Computer Science, etc."
                       value={edu.field}
-                      onChange={(e) =>
-                        updateEducationItem(
-                          edu.id,
-                          'field',
-                          e.target.value
-                        )
-                      }
+                      onChange={(e) => updateEducationItem(edu.id, 'field', e.target.value)}
                       className="h-11"
                     />
                   </div>
@@ -215,27 +205,18 @@ export default function EducationStep() {
                 {/* Dates */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
-                    <Label className="block mb-3 text-sm font-medium text-gray-700">
-                      Start Date
-                    </Label>
+                    <Label className="block mb-3 text-sm font-medium text-gray-700">Start Date</Label>
                     <DatePickerField
                       value={edu.startDate}
-                      onChange={(val) =>
-                        updateEducationItem(edu.id, 'startDate', val)
-                      }
+                      onChange={(val) => updateEducationItem(edu.id, 'startDate', val)}
                       placeholder="Select start date"
                     />
                   </div>
-
                   <div>
-                    <Label className="block mb-3 text-sm font-medium text-gray-700">
-                      End Date
-                    </Label>
+                    <Label className="block mb-3 text-sm font-medium text-gray-700">End Date</Label>
                     <DatePickerField
                       value={edu.endDate}
-                      onChange={(val) =>
-                        updateEducationItem(edu.id, 'endDate', val)
-                      }
+                      onChange={(val) => updateEducationItem(edu.id, 'endDate', val)}
                       placeholder="Select end date"
                       disabled={edu.current}
                     />
@@ -248,19 +229,10 @@ export default function EducationStep() {
                     type="checkbox"
                     id={`current-${edu.id}`}
                     checked={edu.current}
-                    onChange={(e) =>
-                      updateEducationItem(
-                        edu.id,
-                        'current',
-                        e.target.checked
-                      )
-                    }
+                    onChange={(e) => updateEducationItem(edu.id, 'current', e.target.checked)}
                     className="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
                   />
-                  <Label
-                    htmlFor={`current-${edu.id}`}
-                    className="text-sm font-medium text-gray-700"
-                  >
+                  <Label htmlFor={`current-${edu.id}`} className="text-sm font-medium text-gray-700">
                     Currently studying here
                   </Label>
                 </div>

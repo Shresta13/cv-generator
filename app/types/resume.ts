@@ -6,6 +6,8 @@ export interface PersonalInfo {
   linkedin: string;
   github: string;
   summary: string;
+  title?: string;
+  website?: string;
 }
 
 export interface Education {
@@ -35,12 +37,18 @@ export interface Skill {
   level: string;
 }
 
+export interface Language {
+  id: string;
+  name: string;
+  level: string;
+}
+
 export interface Certificate {
   id: string;
   name: string;
   issuer: string;
   date: string;
-  credentialId?: string;
+  credentialId?: string; 
 }
 
 export interface ResumeData {
@@ -49,6 +57,7 @@ export interface ResumeData {
   education: Education[];
   experience: Experience[];
   skills: Skill[];
+  languages: Language[];
   certificates: Certificate[];
   selectedTemplate: string;
 }
