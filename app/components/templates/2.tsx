@@ -92,7 +92,6 @@ export default function ModernTemplate({ data }: ModernTemplateProps) {
       {/* Content */}
       <div className="p-8">
 
-        {/* ✅ FIX 1 — Summary */}
         {data.personalInfo.summary && (
           <section className="mb-8">
             <h2 className="text-2xl mb-4 pb-2 border-b border-gray-300">
@@ -137,7 +136,7 @@ export default function ModernTemplate({ data }: ModernTemplateProps) {
                     </div>
                   </div>
 
-                  {/* ✅ FIX 2 — Experience description */}
+      
                   {exp.description && (
                     <div
                       className="text-gray-700 text-sm [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-1 [&_li]:mt-0.5 [&_strong]:font-bold [&_em]:italic"

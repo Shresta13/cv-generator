@@ -34,12 +34,21 @@ function RichTextEditor({
   const editorRef = useRef<HTMLDivElement>(null);
   const [isFocused, setIsFocused] = useState(false);
   const [selectedFont, setSelectedFont] = useState('inherit');
+  const [isInitialized, setIsInitialized] = useState(false);
   const accentColor = 'rgb(102, 0, 148)';
 
   const applyFormat = (command: string, val?: string) => {
     editorRef.current?.focus();
     document.execCommand(command, false, val);
     onChange(editorRef.current?.innerHTML ?? '');
+  };
+
+  // Initialize content only once when component mounts
+  const handleInitialize = () => {
+    if (editorRef.current && !isInitialized && value) {
+      editorRef.current.innerHTML = value;
+      setIsInitialized(true);
+    }
   };
 
   const handleFontChange = (font: string) => {
@@ -116,10 +125,9 @@ function RichTextEditor({
           contentEditable
           suppressContentEditableWarning
           onInput={() => onChange(editorRef.current?.innerHTML ?? '')}
-          onFocus={() => setIsFocused(true)}
+          onFocus={() => { handleInitialize(); setIsFocused(true); }}
           onBlur={() => setIsFocused(false)}
           data-placeholder={placeholder}
-          dangerouslySetInnerHTML={{ __html: value }}
           className="w-full min-h-[120px] px-4 py-3 text-sm text-gray-800 outline-none"
           style={{ lineHeight: '1.7' }}
         />

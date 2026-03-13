@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Sidebar from './Sidebar';
 import ResumePreview from './ResumePreview';
@@ -23,7 +23,13 @@ const steps = [
 
 export default function ResumeBuilder() {
   const [currentStep, setCurrentStep] = useState(1);
+  const [isHydrated, setIsHydrated] = useState(false);
   const { resumeData } = useResume();
+
+  // ✅ Prevent hydration mismatch by only rendering after client hydration
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
 
   const CurrentStepComponent = steps[currentStep - 1].component;
 
@@ -59,57 +65,61 @@ export default function ResumeBuilder() {
 
   return (
     <div className="flex h-screen bg-gray-50">
-      <Sidebar currentStep={currentStep} steps={steps} />
+      {isHydrated && (
+        <>
+          <Sidebar currentStep={currentStep} steps={steps} />
 
-      <div className="flex-1 flex">
-        <div className="w-1/2 flex flex-col">
-          <div className="flex-1 overflow-y-auto p-8">
-            <CurrentStepComponent />
-          </div>
-
-          <div className="border-t border-gray-200 p-6 bg-white">
-            <div className="flex justify-between items-center">
-              
-              {/* Previous */}
-              <button
-                onClick={handlePrevious}
-                disabled={currentStep === 1}
-                className="flex items-center gap-2 px-6 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-              >
-                <ChevronLeft size={20} />
-                Previous
-              </button>
-
-              <div className="text-sm text-gray-600">
-                Step {currentStep} of {steps.length}
+          <div className="flex-1 flex">
+            <div className="w-1/2 flex flex-col">
+              <div className="flex-1 overflow-y-auto p-8">
+                <CurrentStepComponent />
               </div>
 
-              {/* Next */}
-              {currentStep < steps.length ? (
-                <button
-                  onClick={handleNext}
-                  className="flex items-center gap-2 px-6 py-2 text-white rounded-lg transition-colors"
-                  style={{ backgroundColor: 'rgb(102, 0, 148)' }}
-                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgb(82, 0, 128)'}
-                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgb(102, 0, 148)'}
-                >
-                  Next
-                  <ChevronRight size={20} />
-                </button>
-              ) : (
-                <button
-                  onClick={() => alert('Resume completed! You can now download or save it.')}
-                  className="px-6 py-2 text-white bg-green-700 rounded-lg hover:bg-green-800 transition-colors"
-                >
-                  Complete
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
+              <div className="border-t border-gray-200 p-6 bg-white">
+                <div className="flex justify-between items-center">
+                  
+                  {/* Previous */}
+                  <button
+                    onClick={handlePrevious}
+                    disabled={currentStep === 1}
+                    className="flex items-center gap-2 px-6 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  >
+                    <ChevronLeft size={20} />
+                    Previous
+                  </button>
 
-        <ResumePreview />
-      </div>
+                  <div className="text-sm text-gray-600">
+                    Step {currentStep} of {steps.length}
+                  </div>
+
+                  {/* Next */}
+                  {currentStep < steps.length ? (
+                    <button
+                      onClick={handleNext}
+                      className="flex items-center gap-2 px-6 py-2 text-white rounded-lg transition-colors"
+                      style={{ backgroundColor: 'rgb(102, 0, 148)' }}
+                      onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgb(82, 0, 128)'}
+                      onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgb(102, 0, 148)'}
+                    >
+                      Next
+                      <ChevronRight size={20} />
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => alert('Resume completed! You can now download or save it.')}
+                      className="px-6 py-2 text-white bg-green-700 rounded-lg hover:bg-green-800 transition-colors"
+                    >
+                      Complete
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <ResumePreview />
+          </div>
+        </>
+      )}
     </div>
   );
 }

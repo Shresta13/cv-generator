@@ -1,38 +1,30 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import Navbar from "./components/Navbar";
+// app/layout.tsx
+import type { Metadata } from 'next';
+import { Geist } from 'next/font/google';
+import './globals.css';
+import Navbar from './components/Navbar';
+import { ConvexClientProvider } from './components/ConvesClientProvider';
+import { ResumeProvider } from './context/ResumeContext';
 
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' });
 
 export const metadata: Metadata = {
-  title: "CV Generator",
-  description: "Generate your professional CV",
+  title: 'CV Generator',
+  description: 'Build your resume',
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-50`}
-      >
-      
-          <Navbar />
-          {children}
-
+      <body className={`${geistSans.variable}`}>
+        <ConvexClientProvider>   {/* ← outermost: Convex client */}
+          <ResumeProvider>       {/* ← inner: your resume state */}
+            <Navbar />
+            {children}
+          </ResumeProvider>
+        </ConvexClientProvider>
       </body>
     </html>
   );
